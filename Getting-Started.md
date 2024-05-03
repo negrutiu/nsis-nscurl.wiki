@@ -1,5 +1,5 @@
 
-If you're new to NScurl here's how you set it up:
+If you're new to `NScurl` here's how you set it up:
 
 * Use the official NSIS distribution
   - [Download NSIS](#download-nsis)
@@ -70,7 +70,7 @@ SectionEnd
 
 ## Download NSIS fork
 
-Download and install the [NSIS fork](https://github.com/negrutiu/nsis) from Github:  
+Download and install the NSIS fork from Github:  
 https://github.com/negrutiu/nsis
 
 > [!tip]
@@ -78,7 +78,7 @@ https://github.com/negrutiu/nsis
 > `NScurl` is already available so there's no need for additional downloads
 
 > [!caution]
-> This is an __unofficial__ NSIS fork  
+> This is an __unofficial__ NSIS distro  
 > Despite our best efforts to keep it in-sync with the official repository, it might lag slightly behind
 
 ## Example (NSIS fork)
