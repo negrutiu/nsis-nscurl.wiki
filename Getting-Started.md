@@ -1,4 +1,3 @@
-# Getting Started
 
 If you're new to NScurl here's how you set it up:
 
@@ -38,7 +37,7 @@ https://github.com/negrutiu/nsis-nscurl/releases/latest
 
 Target x86-unicode
 ;Target x86-ansi
-;Target amd64-unicode          ; Requires the NSIS fork, with 64-bit support
+;Target amd64-unicode          ; Not available in official NSIS
 
 !AddPluginDir /x86-unicode     "NScurl\x86-unicode"
 !AddPluginDir /x86-ansi        "NScurl\x86-ansi"
@@ -74,7 +73,7 @@ SectionEnd
 Download and install the [NSIS fork](https://github.com/negrutiu/nsis) from Github:  
 https://github.com/negrutiu/nsis
 
-> [!hint]
+> [!tip]
 > This NSIS fork generates `amd64-unicode` installers in addition to `x86-unicode` and `x86-ansi`  
 > `NScurl` is already available so there's no need for additional downloads
 
