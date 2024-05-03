@@ -1,25 +1,48 @@
-## Getting Started
+# Getting Started
 
-This wiki page explains the first steps you need to take to use NScurl extension in your installers.
+If you're new to NScurl here's how you set it up:
 
-You probably work with the official NSIS distribution, in which case you can [jump to the first section](#official-nsis-build).  
-In case you're using an unofficial NSIS fork, [skip to the second section](#negruțiu-nsis-fork).  
+* Use the official NSIS distribution
+  - [Download NSIS](#download-nsis)
+  - [Download NScurl](#download-nscurl) binaries
+  - [First script](#example-nsis-official)
 
-------------------------------------------------------------------------
+* Use the unofficial NSIS fork (supports native `amd64` installers)
+  - [Download NSIS fork](#download-nsis-fork)
+  - [First script](#example-nsis-fork)
 
-## [Official NSIS build](https://nsis.sourceforge.io)
-* Download and install the [official NSIS package](https://nsis.sourceforge.io/Download)
-* Download and unzip the [latest NScurl binaries](https://github.com/negrutiu/nsis-nscurl/releases/latest)
-  * Optionally, you can clone the git repo and build NScurl yourself
-* Use the [!AddPluginDir](https://nsis.sourceforge.io/Reference/!addplugindir) directive in your NSIS script to point the compiler to the NScurl binaries
 
-**Example**:
+
+# Official NSIS distribution
+
+## Download NSIS
+
+Download and install the official NSIS (Nullsoft Scriptable Install System):  
+https://nsis.sourceforge.io/Download
+
+> [!note]
+> NSIS generates `x86-unicode` and `x86-ansi` installers
+
+## Download NScurl
+
+Download and extract the latest `NScurl` binaries from GitHub:  
+https://github.com/negrutiu/nsis-nscurl/releases/latest
+
+## Example (NSIS official)
+
+> [!tip]
+> We'll use [`!AddPluginDir`](https://nsis.sourceforge.io/Reference/!addplugindir) NSIS directive to let the compiler know where to find `NScurl`
+
 ```nsis
+# NScurl demo
+
 Target x86-unicode
 ;Target x86-ansi
+;Target amd64-unicode          ; Requires the NSIS fork, with 64-bit support
 
-!AddPluginDir /x86-unicode   "NScurl\x86-unicode"
-!AddPluginDir /x86-ansi      "NScurl\x86-ansi"
+!AddPluginDir /x86-unicode     "NScurl\x86-unicode"
+!AddPluginDir /x86-ansi        "NScurl\x86-ansi"
+!AddPluginDir /amd64-unicode   "NScurl\amd64-unicode"
 
 !include "MUI2.nsh"
 !insertmacro MUI_PAGE_WELCOME
@@ -27,29 +50,46 @@ Target x86-unicode
 
 !insertmacro MUI_LANGUAGE "English"
 
-Name NScurl-Test
+Name NScurl-Demo
 ShowInstDetails show
 
 Section Download
-  DetailPrint 'Downloading...'
-  NScurl::http get "http://live.sysinternals.com/Files/SysinternalsSuite.zip" "$EXEDIR\_SysinternalsSuiteLive.zip" /CANCEL /INSIST /Zone.Identifier /END
-  Pop $0
-  DetailPrint "Status: $0"
+    DetailPrint 'Downloading...'
+    NScurl::http get "https://download.sysinternals.com/files/SysinternalsSuite.zip" "$EXEDIR\SysinternalsSuite.zip" /INSIST /CANCEL /Zone.Identifier /END
+    Pop $0
+    ${If} $0 == "OK"
+        DetailPrint "Download successful"
+    ${Else}
+        DetailPrint "Download failed with error $0"
+    ${EndIf}
 SectionEnd
 ```
-------------------------------------------------------------------------
 
-## [Negruțiu NSIS fork](https://github.com/negrutiu/nsis)
-* Download and install the [unofficial Negruțiu's NSIS fork](https://github.com/negrutiu/nsis)
-  * It already includes NScurl plugin
-  * In addition, this NSIS fork allows you to build native `amd64` installers, so the NScurl `amd64-unicode` binary comes in handy...
-  * You don't need to include anything, just start making NScurl calls
 
-**Example**:
+
+# Unofficial NSIS fork
+
+## Download NSIS fork
+
+Download and install the [NSIS fork](https://github.com/negrutiu/nsis) from Github:  
+https://github.com/negrutiu/nsis
+
+> [!hint]
+> This NSIS fork generates `amd64-unicode` installers in addition to `x86-unicode` and `x86-ansi`  
+> `NScurl` is already available so there's no need for additional downloads
+
+> [!caution]
+> This is an __unofficial__ NSIS fork  
+> Despite our best efforts to keep it in-sync with the official repository, it might lag slightly behind
+
+## Example (NSIS fork)
+
 ```nsis
-;Target amd64-unicode
-Target x86-unicode
+# NScurl demo
+
+;Target x86-unicode
 ;Target x86-ansi
+Target amd64-unicode
 
 !include "MUI2.nsh"
 !insertmacro MUI_PAGE_WELCOME
@@ -57,13 +97,17 @@ Target x86-unicode
 
 !insertmacro MUI_LANGUAGE "English"
 
-Name NScurl-Test
+Name NScurl-Demo
 ShowInstDetails show
 
 Section Download
-  DetailPrint 'Downloading...'
-  NScurl::http get "http://live.sysinternals.com/Files/SysinternalsSuite.zip" "$EXEDIR\_SysinternalsSuiteLive.zip" /CANCEL /INSIST /Zone.Identifier /END
-  Pop $0
-  DetailPrint "Status: $0"
+    DetailPrint 'Downloading...'
+    NScurl::http get "https://download.sysinternals.com/files/SysinternalsSuite.zip" "$EXEDIR\SysinternalsSuite.zip" /INSIST /CANCEL /Zone.Identifier /END
+    Pop $0
+    ${If} $0 == "OK"
+        DetailPrint "Download successful"
+    ${Else}
+        DetailPrint "Download failed with error $0"
+    ${EndIf}
 SectionEnd
 ```
